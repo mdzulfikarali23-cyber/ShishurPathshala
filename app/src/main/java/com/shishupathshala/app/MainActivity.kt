@@ -98,7 +98,7 @@ fun ShishuApp(speak:(String)->Unit, saved:Int, onLearned:(Int)->Unit) {
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                Text("⭐ শেখার অগ্রগতি: $learnedটি বিষয়", color = Navy, fontWeight = FontWeight.Bold)
+                Text("⭐ শেখার অগ্রগতি: ${learned}টি বিষয়", color = Navy, fontWeight = FontWeight.Bold)
                 Text("শিশুর হাসিতেই আনন্দ, শেখাতেই ভবিষ্যৎ ❤️", color = Color(0xFF168B48), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
             }
         } else {
