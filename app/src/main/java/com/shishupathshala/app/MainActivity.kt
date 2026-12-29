@@ -34,6 +34,7 @@ private val cards = listOf(
     LearningCard("সংখ্যা শেখা", "১ ২ ৩ ৪", "🔢", Color(0xFF20A64A), "numbers"),
     LearningCard("ছড়া ও গল্প", "মজার গল্প", "🎵", Color(0xFF8B42D8), "stories"),
     LearningCard("প্রাণী ও পাখি", "ছবি দেখে শিখি", "🐯", Color(0xFFFF941F), "animals"),
+    LearningCard("ইসলামিক ও নৈতিক শিক্ষা", "দোয়া, আদব ও ভালো কাজ", "🕌", Color(0xFF079A83), "islamic"),
     LearningCard("শুনে শেখা", "উচ্চারণ শুনি", "🎧", Color(0xFF00A9A0), "listen"),
     LearningCard("ছোট্ট কুইজ", "খেলে খেলে শিখি", "🏆", Color(0xFF2878E8), "quiz"),
     LearningCard("আমার অগ্রগতি", "কতটুকু শিখলাম", "⭐", Color(0xFF20A64A), "progress")
@@ -67,7 +68,7 @@ fun ShishuApp(speak:(String)->Unit, saved:Int, onLearned:(Int)->Unit) {
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text("শিশু পাঠশালা", fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, color = Navy)
-                        Text("শেখা হোক আনন্দে", color = Color(0xFF168B48), fontWeight = FontWeight.Bold)
+                        Text("শেখো, বড় হও, এগিয়ে যাও", color = Color(0xFF168B48), fontWeight = FontWeight.Bold)
                     }
                     Icon(Icons.Default.Settings, contentDescription = "Settings", tint = Navy)
                 }
@@ -76,22 +77,22 @@ fun ShishuApp(speak:(String)->Unit, saved:Int, onLearned:(Int)->Unit) {
                     Column(Modifier.fillMaxWidth().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("🌈  ☁️  🌳", fontSize = 25.sp)
                         Text("চলো, আজ নতুন কিছু শিখি!", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
-                        Text("প্রতিদিন একটু একটু করে শেখা", color = Color.White)
-                        Text("👦🏻  📖  ✏️", fontSize = 38.sp)
+                        Text("বাংলা • English • সংখ্যা • ইসলামিক শিক্ষা", color = Color.White, textAlign = TextAlign.Center)
+                        Text("👶🏻  📖  ✏️", fontSize = 38.sp)
                     }
                 }
                 Spacer(Modifier.height(16.dp))
                 Text("আমার শেখার জগৎ", fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Navy)
                 Spacer(Modifier.height(10.dp))
-                LazyVerticalGrid(columns = GridCells.Fixed(2), modifier = Modifier.height(440.dp), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                LazyVerticalGrid(columns = GridCells.Fixed(2), modifier = Modifier.height(510.dp), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(cards) { card ->
                         Card(Modifier.fillMaxWidth().height(102.dp).clickable { selected = card }, colors = CardDefaults.cardColors(containerColor = card.color), shape = RoundedCornerShape(20.dp)) {
                             Row(Modifier.fillMaxSize().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(card.emoji, fontSize = 29.sp)
                                 Spacer(Modifier.width(8.dp))
                                 Column {
-                                    Text(card.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                                    Text(card.subtitle, color = Color.White, fontSize = 12.sp)
+                                    Text(card.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                    Text(card.subtitle, color = Color.White, fontSize = 11.sp)
                                 }
                             }
                         }
@@ -115,8 +116,19 @@ fun LearningScreen(card:LearningCard, speak:(String)->Unit, onBack:()->Unit, onD
         "numbers" -> listOf("১ — এক","২ — দুই","৩ — তিন","৪ — চার","৫ — পাঁচ","6 — Six","7 — Seven")
         "animals" -> listOf("🐯 — বাঘ","🐘 — হাতি","🐦 — পাখি","🐱 — বিড়াল","🐟 — মাছ")
         "stories" -> listOf("এক ছিল ছোট্ট পাখি। সে প্রতিদিন নতুন কিছু শিখত।","সৎ থাকব, সবাইকে ভালোবাসব।")
+        "islamic" -> listOf(
+            "بِسْمِ اللَّهِ — বিসমিল্লাহ: ভালো কাজের শুরুতে আল্লাহর নাম নিই",
+            "السَّلَامُ عَلَيْكُمْ — আসসালামু আলাইকুম: সালাম দেওয়া",
+            "سُبْحَانَ اللَّهِ — সুবহানাল্লাহ",
+            "নামাজ: প্রতিদিন পাঁচ ওয়াক্ত নামাজ আদায় করি",
+            "অজু: নামাজের আগে নিয়ম মেনে অজু করি",
+            "মা-বাবাকে সম্মান করি এবং কথা শুনি",
+            "সত্য কথা বলি, মিথ্যা বলি না",
+            "অন্যকে সাহায্য করি, কাউকে কষ্ট দিই না",
+            "খাবারের আগে বিসমিল্লাহ বলি, শেষে আলহামদুলিল্লাহ বলি"
+        )
         "listen" -> listOf("অ — অজগর","A — Apple","১ — এক","আম — Mango")
-        "quiz" -> listOf("অ দিয়ে অজগর","A দিয়ে Apple","২ এর পর ৩")
+        "quiz" -> listOf("অ দিয়ে অজগর","A দিয়ে Apple","২ এর পর ৩","ভালো কাজ করলে কী বলব? — আলহামদুলিল্লাহ")
         else -> listOf("বাংলা বর্ণমালা","English Alphabet","সংখ্যা","ছড়া ও গল্প")
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
@@ -128,7 +140,7 @@ fun LearningScreen(card:LearningCard, speak:(String)->Unit, onBack:()->Unit, onD
         content.forEach { item ->
             Card(Modifier.fillMaxWidth().padding(bottom = 10.dp).clickable { speak(item) }, colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
                 Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(item, Modifier.weight(1f), fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Navy)
+                    Text(item, Modifier.weight(1f), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Navy)
                     IconButton(onClick = { speak(item) }) { Icon(Icons.Default.VolumeUp, contentDescription = "শুনুন", tint = Color(0xFF168B48)) }
                 }
             }
