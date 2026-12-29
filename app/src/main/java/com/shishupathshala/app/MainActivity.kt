@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
 
-private val Sky = Color(0xFFEAF8FF)
+private val Sky = Color(0xFFF1F7FF)
 private val Navy = Color(0xFF123C83)
 private val cards = listOf(
     LearningCard("বাংলা বর্ণমালা","অ আ ই ঈ","📚",Color(0xFFFF477E),"bangla"),
@@ -70,22 +70,22 @@ fun ShishuApp(speak:(String)->Unit, saved:Int, onLearned:(Int)->Unit) {
         if (selected == null) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("🌈", fontSize = 34.sp)
+                    Text("🌈", fontSize = 38.sp)
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("শিশু পাঠশালা", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Navy)
+                        Text("শিশুর পাঠশালা", fontSize = 29.sp, fontWeight = FontWeight.ExtraBold, color = Navy)
                         Text("শেখা হোক আনন্দে", color = Color(0xFF168B48), fontWeight = FontWeight.Bold)
                     }
                     Icon(Icons.Default.MenuBook, contentDescription = "শিক্ষা", tint = Navy, modifier = Modifier.size(32.dp))
                 }
                 Spacer(Modifier.height(16.dp))
-                Card(shape = RoundedCornerShape(28.dp), elevation = CardDefaults.cardElevation(8.dp)) {
+                Card(shape = RoundedCornerShape(30.dp), elevation = CardDefaults.cardElevation(14.dp)) {
                     Box(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Color(0xFF16B9F2), Color(0xFF1764C8)))).padding(20.dp)) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                            Text("☁️  🌳  ☀️", fontSize = 28.sp)
+                            Text("☁️       ☀️", fontSize = 30.sp)
                             Text("চলো, আজ নতুন কিছু শিখি!", fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, textAlign = TextAlign.Center)
                             Text("দেখি • শুনি • শিখি • আনন্দ করি", color = Color.White)
-                            Text("👦🏻  📚  ✏️", fontSize = 40.sp)
+                            Text("🧒🏻   📚   ✏️", fontSize = 48.sp)
                         }
                     }
                 }
@@ -93,13 +93,13 @@ fun ShishuApp(speak:(String)->Unit, saved:Int, onLearned:(Int)->Unit) {
                 Text("আমার শেখার জগৎ", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Navy)
                 Text("যে বিষয় শিখতে চাও, সেটিতে চাপ দাও", fontSize = 13.sp, color = Color.DarkGray)
                 Spacer(Modifier.height(12.dp))
-                LazyVerticalGrid(columns = GridCells.Fixed(2), modifier = Modifier.height(900.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                LazyVerticalGrid(columns = GridCells.Fixed(2), modifier = Modifier.height(1000.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(cards) { card ->
-                        Card(Modifier.fillMaxWidth().height(142.dp).clickable { selected = card }, shape = RoundedCornerShape(24.dp), elevation = CardDefaults.cardElevation(7.dp)) {
+                        Card(Modifier.fillMaxWidth().height(154.dp).clickable { selected = card }, shape = RoundedCornerShape(26.dp), elevation = CardDefaults.cardElevation(12.dp)) {
                             Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(card.color, card.color.copy(alpha=0.72f)))).padding(12.dp)) {
                                 Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                                    Text(card.emoji, fontSize = 42.sp)
-                                    Text(card.title, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, textAlign = TextAlign.Center)
+                                    Text(card.emoji, fontSize = 48.sp)
+                                    Text(card.title, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, textAlign = TextAlign.Center)
                                     Text(card.subtitle, color = Color.White, fontSize = 12.sp, textAlign = TextAlign.Center)
                                 }
                             }
